@@ -1,0 +1,14 @@
+[package]
+name = "test"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+test = false
+doctest = false
+
+[dependencies]
+os = { path = "../os", features = ["io"] }
+
+[dev-dependencies]
+startup = { path = "../startup" }

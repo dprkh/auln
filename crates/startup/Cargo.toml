@@ -1,0 +1,14 @@
+[package]
+name = "startup"
+version = "0.1.0"
+edition = "2024"
+
+[[example]]
+name = "hello_world"
+harness = false
+
+[dependencies]
+os = { path = "../os", features = ["io", "process"] }
+
+[dev-dependencies]
+test = { path = "../test" }

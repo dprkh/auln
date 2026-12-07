@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/alloc", "crates/os", "crates/runtime", "crates/startup", "crates/test"]
+resolver = "3"

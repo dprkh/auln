@@ -1,0 +1,14 @@
+[package]
+name = "os"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+io = []
+io_uring = []
+mm = []
+process = []
+
+[dev-dependencies]
+startup = { path = "../startup" }
+test = { path = "../test" }

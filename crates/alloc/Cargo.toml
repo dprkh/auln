@@ -1,0 +1,33 @@
+[package]
+name = "alloc"
+version = "0.1.0"
+edition = "2024"
+autotests = false
+
+[lib]
+test = false
+
+[[test]]
+name = "arc"
+
+[[test]]
+name = "boxed"
+
+[[test]]
+name = "page_allocator"
+
+[[test]]
+name = "rc"
+
+[[test]]
+name = "vec"
+
+[[test]]
+name = "vec_deque"
+
+[dependencies]
+os = { path = "../os", features = ["mm"] }
+startup = { path = "../startup" }
+
+[dev-dependencies]
+test = { path = "../test" }

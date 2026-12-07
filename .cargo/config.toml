@@ -1,0 +1,13 @@
+[build]
+target = "target.json"
+
+[unstable]
+json-target-spec = true
+build-std = ["core"]
+build-std-features = ["compiler-builtins-mem"]
+
+[target.target]
+runner = "./crates/test/runner"
+
+[target.'cfg(all(target_arch = "aarch64", target_os = "linux"))']
+rustflags = ['-Zcrate-attr=cfg_attr(test, no_main, feature(custom_test_frameworks), test_runner(::test::run), reexport_test_harness_main = "run_tests")']

@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+case "$(uname -s)/$(uname -m)" in
+    Linux/aarch64 | Linux/arm64) exec "$@" ;;
+esac
+
+if ! command -v docker >/dev/null 2>&1; then
+    printf '%s\n' 'This host requires Docker to run AArch64 Linux binaries. Install Docker or add it to PATH.' >&2
+    exit 127
+fi
+
+case "$1" in
+    /*) binary=$1 ;;
+    *) binary="$PWD/$1" ;;
+esac
+shift
+
+image=linux-arm64-test-runner
+docker build --quiet --load --platform linux/arm64 --tag "$image" - >/dev/null <<'DOCKERFILE'
+FROM scratch
+ENTRYPOINT ["/test"]
+DOCKERFILE
+
+exec docker run --rm --platform linux/arm64 \
+    --mount "type=bind,src=$binary,dst=/test,readonly" "$image" "$@"
